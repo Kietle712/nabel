@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cho Na Bél</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:Arial;
+overflow:hidden;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#ff4d6d;
+}
+
+p{
+font-size:18px;
+}
+
+/* container nút */
+.buttons{
+display:flex;
+gap:15px;
+justify-content:center;
+margin-top:20px;
+}
+
+/* nút */
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+width: 120px;
+}
+
+.yes{
+background:#ff4d6d;
+color:white;
+}
+
+.no{
+background:#888;
+color:white;
+position:absolute;
+transition:0.2s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Na béo????</h1>
+
+<p>
+Ai làm gì mà giận ơ thôi tha đi cho kẹo!
+</p>
+
+<div class="buttons">
+<button class="yes" onclick="forgive()">Forgive</button>
+<button class="no" id="noBtn">Nope</button>
+</div>
+
+</div>
+
+
+<script>
+
+function forgive(){
+
+for(let i=0;i<80;i++){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="❤";
+heart.style.position="absolute";
+heart.style.fontSize="24px";
+heart.style.left="50%";
+heart.style.top="50%";
+heart.style.color="#ff2d55";
+
+const angle=Math.random()*360;
+const distance=Math.random()*400;
+
+heart.style.transition="1s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.transform=`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`;
+heart.style.opacity="0";
+
+},10);
+
+setTimeout(()=>{
+heart.remove();
+},1000);
+
+}
+
+setTimeout(()=>{
+alert("Oke thanks Na Bél ❤️");
+},600);
+
+}
+
+const noBtn=document.getElementById("noBtn");
+
+document.addEventListener("mousemove",(e)=>{
+
+const rect=noBtn.getBoundingClientRect();
+
+const dx=Math.abs(e.clientX-(rect.left+rect.width/2));
+const dy=Math.abs(e.clientY-(rect.top+rect.height/2));
+
+if(dx<80 && dy<50){
+
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-60);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+});
+
+</script>
+
+
+
+</body>
+</html>
+
